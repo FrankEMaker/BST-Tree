@@ -125,12 +125,74 @@ class BSTree:
 
 
     def count_less_than(self, x: Any) -> int:
-        raise NotImplementedError
+        
+        
+        def count_rec(node):
+            
+            if node is None:
+                return 0
+            if x <= node.val:
+                return count_rec(node.left)
+
+            return 1 + count_rec(node.left) + count_rec(node.right)
+                    
 
 
-    def successor(self, x: Any) -> Any:
-        raise NotImplementedError
+        return count_rec(self.root)
+        
+        
+        
     
 
+
+    def successor(self, k: Any) -> Any:
+        node = self.root
+        
+        successor = None
+
+
+        while node:
+            if k < node.val:
+                successor = node.val
+
+                node = node.left
+            else:
+                node = node.right
+        return successor
+
+
+
+        
+    
+    
+    
     def descendants(self, x: Any) -> list[Any]:
-        raise NotImplementedError
+
+        
+        link = []
+        def descendants_rec(node, link, k=False):
+            
+            
+            if not node:
+                return link
+
+            if x < node.val and k == False:
+                return descendants_rec(node.left, link)
+            elif x > node.val and k == False:
+                return descendants_rec(node.right, link)
+            elif x == node.val or k == True:
+                k = True
+                
+                descendants_rec(node.left, link, k=True)
+                if x != node.val:
+                    link.append(node.val)
+                descendants_rec(node.right, link, k=True)
+            #return link
+            else:
+                return None
+            return link
+        return descendants_rec(self.root, link)
+
+
+
+        
